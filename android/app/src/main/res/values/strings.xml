@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Simulasi Ujian</string>
+    <string name="title_activity_main">Simulasi Ujian</string>
+    <string name="package_name">id.latihanakademik.simulasiujian</string>
+    <string name="custom_url_scheme">id.latihanakademik.simulasiujian</string>
+</resources>

@@ -1,0 +1,61 @@
+{
+  "name": "simulasi-ujian",
+  "version": "1.0.0",
+  "description": "Aplikasi desktop simulasi ujian dengan penyimpanan bank soal SQLite",
+  "author": "Latihan Akademik",
+  "desktopName": "simulasi-ujian",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-builder install-app-deps",
+    "build": "electron-builder",
+    "build:web": "node scripts/copy-web-assets.js",
+    "android:sync": "npm run build:web && cap sync android",
+    "android:debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "better-sqlite3": "^12.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.3",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "id.latihanakademik.simulasiujian",
+    "productName": "Simulasi Ujian",
+    "buildDependenciesFromSource": true,
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "cbt-logo.png",
+      "package.json"
+    ],
+    "linux": {
+      "icon": "cbt-logo.png",
+      "syncDesktopName": true,
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  },
+  "allowScripts": {
+    "electron@39.8.10": true,
+    "better-sqlite3@12.11.1": true
+  }
+}
